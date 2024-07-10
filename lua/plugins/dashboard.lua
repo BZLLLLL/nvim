@@ -28,6 +28,7 @@ local M = {
                     { action = "Telescope live_grep", desc = " Find Text", icon = " ", icon_hl = 'Title', key = "g" },
                     { action = "Telescope projects", desc = " Find Projects", icon = "󰆧 ", icon_hl = 'Title', key = "p" },
                     { action = "Lazy", desc = " Lazy", icon = "󰒲 ", icon_hl = 'Title', key = "l" },
+                    { action = "Nvdash", desc = " Nvdash", icon = " ", icon_hl = 'Title', key = "d" },
                     { action = "qa", desc = " Quit", icon = " ", icon_hl = 'Title', key = "q" },
                     {
                         icon = '',

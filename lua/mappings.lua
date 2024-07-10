@@ -26,3 +26,7 @@ map('n', '<leader>cc', '<leader>c_', {remap = true})
 map('v', '<leader>c', require('osc52').copy_visual)
 
 -- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
+-- map("n", "<leader>e", "<cmd>Neotree<cr>", { desc = "Neotree "})
+
+-- Terminal
+map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })

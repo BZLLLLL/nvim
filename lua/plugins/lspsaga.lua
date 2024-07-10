@@ -20,7 +20,6 @@ local M = {
         { "<A-p>", mode = { "n", "x", "o" }, "<cmd>Lspsaga peek_definition<cr>", desc = "lspsaga peek_definition" },
         { "<A-f>", mode = { "n", "x", "o" }, "<cmd>Lspsaga finder<cr>", desc = "lspsaga lsp_finder" },
         { "<A-o>", mode = { "n", "x", "o" }, "<cmd>Lspsaga outline<cr>", desc = "lspsaga outline" },
-        { "<A-t>", mode = { "n", "x", "o", "t" }, "<cmd>Lspsaga term_toggle<cr>", desc = "lspsaga Float Terminal" },
         { "<leader>lr", mode = { "n", "x", "o" }, "<cmd>Lspsaga rename<cr>", desc = "lspsaga rename" },
         -- { "<leader>ld", mode = { "n", "x", "o" }, "<cmd>Lspsaga preview_definition<cr>", desc = "lspsaga preview_definition" },
         { "<leader>lh", mode = { "n", "x", "o" }, "<cmd>Lspsaga hover_doc<cr>", desc = "lspsaga hover_doc" },
