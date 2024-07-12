@@ -21,12 +21,25 @@ map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
 -- copy in ssh
-map('n', '<leader>c', require('osc52').copy_operator, {expr = true})
-map('n', '<leader>cc', '<leader>c_', {remap = true})
-map('v', '<leader>c', require('osc52').copy_visual)
-
--- map({ "n", "i", "v" }, "<C-s>", "<cmd> w <cr>")
--- map("n", "<leader>e", "<cmd>Neotree<cr>", { desc = "Neotree "})
+map('v', '<C-c>', require('osc52').copy_visual, { desc = "Copy to clipboard" })
 
 -- Terminal
 map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
+
+-- Close buffer
+map({ "i", "x", "n", "s" }, "<C-x>", "<cmd>WinClosedcr>", { desc = "Close buffer" })
+
+-- spectre
+map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
+    desc = "Toggle Spectre"
+})
+map('n', '<leader>sw', '<cmd>lua require("spectre").open_visual({select_word=true})<CR>', {
+    desc = "Search current word"
+})
+map('v', '<leader>sw', '<esc><cmd>lua require("spectre").open_visual()<CR>', {
+    desc = "Search current word"
+})
+map('n', '<leader>sp', '<cmd>lua require("spectre").open_file_search({select_word=true})<CR>', {
+    desc = "Search on current file"
+})
+

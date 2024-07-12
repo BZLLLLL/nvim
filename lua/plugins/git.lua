@@ -9,4 +9,11 @@ local M = {
     end
 }
 
-return { M }
+-- https://github.com/sindrets/diffview.nvim
+local N = {
+    "sindrets/diffview.nvim",
+    event = "BufRead",
+}
+
+
+return { M, N }

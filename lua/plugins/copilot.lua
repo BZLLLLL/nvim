@@ -25,7 +25,7 @@ local N = {
     },
     -- See Commands section for default commands if you want to lazy load on them
     keys = {
-        { "<leader>cp", mode = { "n", "x", "o" }, '<CMD>CopilotChat<CR>', desc = "Copilot Chat" },
+        { "<leader>cp", mode = { "n", "x", "o", "v" }, '<CMD>CopilotChat<CR>', desc = "Copilot Chat" },
     },
 }
 
