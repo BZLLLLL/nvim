@@ -15,8 +15,6 @@ local M = {
         'nvim-tree/nvim-web-devicons',     -- optional
     },
     keys = {
-        -- { "<leader>fp", mode = { "n", "x", "o" }, function() require'telescope'.extensions.projects.projects{} end, desc = "projects" },
-        -- { "<leader>m", "<cmd>lua MiniFiles.open()<cr>", desc = "Mini Files" }
         { "<A-p>", mode = { "n", "x", "o" }, "<cmd>Lspsaga peek_definition<cr>", desc = "lspsaga peek_definition" },
         { "<A-f>", mode = { "n", "x", "o" }, "<cmd>Lspsaga finder<cr>", desc = "lspsaga lsp_finder" },
         { "<A-o>", mode = { "n", "x", "o" }, "<cmd>Lspsaga outline<cr>", desc = "lspsaga outline" },

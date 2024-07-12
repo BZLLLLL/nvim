@@ -27,7 +27,7 @@ map('v', '<C-c>', require('osc52').copy_visual, { desc = "Copy to clipboard" })
 map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
 
 -- Close buffer
-map({ "i", "x", "n", "s" }, "<C-x>", "<cmd>WinClosedcr>", { desc = "Close buffer" })
+map({ "i", "x", "n", "s" }, "<C-x>", "<cmd>bdelete<cr>", { desc = "Close buffer" })
 
 -- spectre
 map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
@@ -43,3 +43,14 @@ map('n', '<leader>sp', '<cmd>lua require("spectre").open_file_search({select_wor
     desc = "Search on current file"
 })
 
+-- Move current line down
+map("n", "<A-j>", ":m .+1<CR>==")
+
+-- Move current line up
+map("n", "<A-k>", ":m .-2<CR>==")
+
+-- Move in different Tab
+map({ "i", "x", "n", "s", "t" }, "<S-Up>", "<cmd>tabnew<cr>", { desc = "Create New Tab" })
+map({ "i", "x", "n", "s", "t" }, "<S-Left>", "<cmd>tabnext<cr>", { desc = "Go To Previous Tab" })
+map({ "i", "x", "n", "s", "t" }, "<S-Right>", "<cmd>tabnext<cr>", { desc = "Go To Next Tab" })
+map({ "i", "x", "n", "s", "t" }, "<S-Down>", "<cmd>tabclose<cr>", { desc = "Close Tab" })
