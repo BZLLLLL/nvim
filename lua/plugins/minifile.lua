@@ -1,6 +1,7 @@
 local M = {
     'echasnovski/mini.files',
     version = false,
+    lazy = false,
     config = function()
         require('mini.files').setup{
             -- config

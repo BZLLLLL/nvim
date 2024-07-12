@@ -2,7 +2,7 @@
 -- return {}
 local M = {
     'nvimdev/lspsaga.nvim',
-    lazy = false,
+    event = "BufRead",
     config = function()
         require('lspsaga').setup({
             symbol_in_winbar = {

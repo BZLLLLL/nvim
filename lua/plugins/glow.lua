@@ -1,6 +1,6 @@
 local M = {
     "ellisonleao/glow.nvim",
-    lazy = false,
+    event = "BufRead",
     config = function ()
         require('glow').setup({
             width_ratio = 0.7,

@@ -1,6 +1,6 @@
 local M = {
     'f-person/git-blame.nvim',
-    lazy = false,
+    event = "BufRead",
     config = function ()
         require('gitblame').setup {
             --Note how the `gitblame_` prefix is omitted in `setup`
