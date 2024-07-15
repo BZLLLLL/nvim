@@ -23,11 +23,11 @@ map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 -- copy in ssh
 map('v', '<C-c>', require('osc52').copy_visual, { desc = "Copy to clipboard" })
 
+-- Lazy
+map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
+
 -- Terminal
 map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
-
--- Close buffer
-map({ "i", "x", "n", "s" }, "<C-x>", "<cmd>bdelete<cr>", { desc = "Close buffer" })
 
 -- spectre
 map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
