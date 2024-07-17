@@ -20,6 +20,9 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
+-- close other buffers
+map("n", "<leader>co", function () require("nvchad.tabufline").closeAllBufs() end, { desc = "Close Other Buffers"})
+
 -- copy in ssh
 map('v', '<C-c>', require('osc52').copy_visual, { desc = "Copy to clipboard" })
 
@@ -28,6 +31,22 @@ map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
 
 -- Terminal
 map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
+
+-- cwd
+map("n", "<leader>cd", "<cmd>cd %:p:h<cr>:pwd<cr>", { desc = "Change Directory" })
+
+-- map({ "n", "t" }, "<A-i>",
+--     function()
+--         require("nvchad.term").toggle {
+--             pos = "float",
+--             id = "floatTerm",
+--             float_opts = {
+--                 width = 0.7,
+--                 height = 0.7,
+--             },
+--         }
+--     end,
+--     { desc = "Terminal Toggle Floating term" })
 
 -- spectre
 map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
