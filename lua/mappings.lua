@@ -16,6 +16,9 @@ map("n", "<A-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 -- Save
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
+-- Open Exporer
+map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
+
 -- Quit
 map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
