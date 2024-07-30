@@ -12,8 +12,10 @@ local M = {
         }
     end,
     keys = {
-        { "<leader>m", "<cmd>lua MiniFiles.open()<cr>", desc = "Mini Files" }
+        { "<A-m>", "<cmd>lua MiniFiles.open()<cr>", desc = "Mini Files" }
     }
 }
 
-return { }
+local N = { 'echasnovski/mini.icons', version = false }
+
+return { M, N }
