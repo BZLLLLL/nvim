@@ -26,8 +26,12 @@ map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 -- close other buffers
 map("n", "<leader>co", function () require("nvchad.tabufline").closeAllBufs() end, { desc = "Close Other Buffers"})
 
--- copy in ssh
-map('v', '<C-c>', require('osc52').copy_visual, { desc = "Copy to clipboard" })
+-- copy in with OSC52
+map('v', '<C-c>', '"+y')
+map('n', '<C-c>', '"+yy')
+
+-- 在插入模式下，使用 Ctrl+c 退出插入模式并复制当前行到系统剪贴板
+map('i', '<C-c>', '<Esc>"+yya')
 
 -- Lazy
 map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
