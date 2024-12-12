@@ -2,9 +2,16 @@
 -- return {}
 local M = {
     'nvimdev/lspsaga.nvim',
-    lazy = false,
+    -- lazy = false,
+    event = 'LspAttach',
     config = function()
         require('lspsaga').setup({
+            finder = {
+                keys = {
+                    shuttle="<Enter>",
+                    close='q',
+                },
+            },
             symbol_in_winbar = {
                 enable = false,
             }
@@ -33,4 +40,20 @@ local M = {
     }
 }
 
-return { M }
+local N = {
+    'nvimdev/indentmini.nvim',
+    event = 'BufEnter',
+    config = function()
+        require('indentmini').setup({
+            char = '|',
+            exclude = {
+                'erlang',
+                'markdown',
+            }
+        })
+        -- use comment color
+        vim.cmd.highlight('default link IndentLine Comment')
+    end,
+}
+
+return { M, N }

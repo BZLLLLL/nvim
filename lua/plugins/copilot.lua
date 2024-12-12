@@ -8,7 +8,7 @@ local M = {
 -- https://github.com/CopilotC-Nvim/CopilotChat.nvim
 local N = {
     "CopilotC-Nvim/CopilotChat.nvim",
-    branch = "canary",
+    branch = "main",
     lazy = false,
     dependencies = {
         { "nvim-lua/plenary.nvim" }, -- for curl, log wrapper
@@ -29,4 +29,4 @@ local N = {
     },
 }
 
-return { M, N }
+return { }

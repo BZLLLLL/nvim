@@ -30,6 +30,9 @@ map("n", "<leader>co", function () require("nvchad.tabufline").closeAllBufs() en
 map('v', '<C-c>', '"+y')
 map('n', '<C-c>', '"+yy')
 
+-- 在可视模式下按 d 键只删除选中的文本而不将其放入剪贴板
+map('v', 'd', '"_d')
+
 -- 在插入模式下，使用 Ctrl+c 退出插入模式并复制当前行到系统剪贴板
 map('i', '<C-c>', '<Esc>"+yya')
 
