@@ -1,3 +1,4 @@
+-- https://github.com/luukvbaal/nnn.nvim
 local M = {
     "luukvbaal/nnn.nvim",
     config = function()
@@ -13,4 +14,4 @@ local M = {
     },
 }
 
-return { M }
+return { }

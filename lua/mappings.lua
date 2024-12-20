@@ -40,7 +40,7 @@ map('i', '<C-c>', '<Esc>"+yya')
 map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
 
 -- Terminal
-map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
+-- map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
 
 -- cwd
 map("n", "<leader>cd", "<cmd>cd %:p:h<cr>:pwd<cr>", { desc = "Change Directory" })

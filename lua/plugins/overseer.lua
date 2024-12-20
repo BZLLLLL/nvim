@@ -1,3 +1,4 @@
+-- https://github.com/stevearc/overseer.nvim
 local M = {
     lazy = false,
     'stevearc/overseer.nvim',
