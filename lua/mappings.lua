@@ -23,9 +23,6 @@ map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
 map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
--- close other buffers
-map("n", "<leader>co", function () require("nvchad.tabufline").closeAllBufs() end, { desc = "Close Other Buffers"})
-
 -- copy in with OSC52
 map('v', '<C-c>', '"+y')
 map('n', '<C-c>', '"+yy')
@@ -39,24 +36,8 @@ map('i', '<C-c>', '<Esc>"+yya')
 -- Lazy
 map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
 
--- Terminal
--- map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
-
 -- cwd
 map("n", "<leader>cd", "<cmd>cd %:p:h<cr>:pwd<cr>", { desc = "Change Directory" })
-
--- map({ "n", "t" }, "<A-i>",
---     function()
---         require("nvchad.term").toggle {
---             pos = "float",
---             id = "floatTerm",
---             float_opts = {
---                 width = 0.7,
---                 height = 0.7,
---             },
---         }
---     end,
---     { desc = "Terminal Toggle Floating term" })
 
 -- spectre
 map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
@@ -96,3 +77,13 @@ map("n", "<RightMouse>", function()
     local options = vim.bo.ft == "NvimTree" and "nvimtree" or "default"
     require("menu").open(options, { mouse = true })
 end, {})
+
+-- 以下配置因有其他实现而废弃但不代表下列配置不可使用，因此注释并保留在这,
+-- 如需使用下列配置，请仔细检查快捷键设置：
+
+-- Terminal
+-- map({ "n", "x", "o", "t" }, "<A-i>", "<cmd>Lspsaga term_toggle<cr>", { desc = "lspsaga Float Terminal" })
+
+-- Close All Buffers
+-- map("n", "<leader>ca", function () require("nvchad.tabufline").closeAllBufs() end, { desc = "Nvchad Close All Buffers"})
+

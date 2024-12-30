@@ -1,3 +1,4 @@
+-- https://github.com/echasnovski/mini.files
 local M = {
     'echasnovski/mini.files',
     version = false,
@@ -16,6 +17,7 @@ local M = {
     }
 }
 
+-- https://github.com/echasnovski/mini.icons
 local N = { 'echasnovski/mini.icons', version = false }
 
-return { M, N }
+return {  }

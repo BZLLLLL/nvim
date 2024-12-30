@@ -1,4 +1,5 @@
-return {
+-- https://github.com/kdheepak/lazygit.nvim
+local M = {
     {
         "kdheepak/lazygit.nvim",
         cmd = {
@@ -19,3 +20,5 @@ return {
         }
     }
 }
+
+return { }

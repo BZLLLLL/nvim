@@ -1,3 +1,4 @@
+-- https://github.com/f-person/git-blame.nvim
 local M = {
     'f-person/git-blame.nvim',
     event = "BufRead",

@@ -1,5 +1,4 @@
 -- https://nvimdev.github.io/lspsaga/breadcrumbs/
--- return {}
 local M = {
     'nvimdev/lspsaga.nvim',
     -- lazy = false,
