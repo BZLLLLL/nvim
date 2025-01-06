@@ -5,7 +5,7 @@ require "nvchad.options"
 -- local o = vim.o
 -- o.cursorlineopt ='both' -- to enable cursorline!
 
-require "configs.autoclose"
+-- require "configs.autoclose"
 
 -- Change Which-key timeout to 100
 vim.o.timeout = true

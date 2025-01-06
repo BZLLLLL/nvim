@@ -3,7 +3,7 @@ local lspconfig = require "lspconfig"
 
 nvlsp.defaults() -- loads nvchad's defaults
 
-local servers = { "clangd", "bashls", "yamlls", "cmake" }
+local servers = { "clangd", "bashls", "yamlls", "cmake", "biome", "pylsp" }
 
 -- lsps with default config
 for _, lsp in ipairs(servers) do

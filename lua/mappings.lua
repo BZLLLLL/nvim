@@ -24,34 +24,20 @@ map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
 -- copy in with OSC52
-map('v', '<C-c>', '"+y')
-map('n', '<C-c>', '"+yy')
+map('v', '<C-c>', 'y')
+map('n', '<C-c>', 'yy')
 
 -- 按 d 键只删除选中的文本而不将其放入剪贴板
 map({'n', 'v'}, 'd', '"_d')
 
 -- 在插入模式下，使用 Ctrl+c 退出插入模式并复制当前行到系统剪贴板
-map('i', '<C-c>', '<Esc>"+yya')
+map('i', '<C-c>', '<Esc>yya')
 
 -- Lazy
 map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
 
 -- cwd
 map("n", "<leader>cd", "<cmd>cd %:p:h<cr>:pwd<cr>", { desc = "Change Directory" })
-
--- spectre
-map('n', '<leader>ss', '<cmd>lua require("spectre").toggle()<CR>', {
-    desc = "Toggle Spectre"
-})
-map('n', '<leader>sw', '<cmd>lua require("spectre").open_visual({select_word=true})<CR>', {
-    desc = "Search current word"
-})
-map('v', '<leader>sw', '<esc><cmd>lua require("spectre").open_visual()<CR>', {
-    desc = "Search current word"
-})
-map('n', '<leader>sp', '<cmd>lua require("spectre").open_file_search({select_word=true})<CR>', {
-    desc = "Search on current file"
-})
 
 -- Move current line down
 map("n", "<A-j>", ":m .+1<CR>==")
@@ -60,7 +46,7 @@ map("n", "<A-j>", ":m .+1<CR>==")
 map("n", "<A-k>", ":m .-2<CR>==")
 
 -- Move in different Tab
-map({ "i", "x", "n", "s", "t" }, "<S-Up>", "<cmd>tabnew<cr>", { desc = "Create New Tab" })
+map({ "i", "x", "n", "s", "t" }, "<S-Up>", "<cmd>tabnew<cr><cmd>lua Snacks.dashboard()<cr>", { desc = "Create New Tab" })
 map({ "i", "x", "n", "s", "t" }, "<S-Left>", "<cmd>tabnext<cr>", { desc = "Go To Previous Tab" })
 map({ "i", "x", "n", "s", "t" }, "<S-Right>", "<cmd>tabnext<cr>", { desc = "Go To Next Tab" })
 map({ "i", "x", "n", "s", "t" }, "<S-Down>", "<cmd>tabclose<cr>", { desc = "Close Tab" })

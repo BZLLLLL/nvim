@@ -1,3 +1,7 @@
 {
-    "completion.autoRequire": false
+    "completion.autoRequire": false,
+    "diagnostics.disable": [
+        "undefined-doc-name",
+        "undefined-global"
+    ]
 }
