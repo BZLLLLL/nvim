@@ -20,4 +20,5 @@ vim.o.sidescrolloff = 8
 vim.o.backup = false
 vim.o.writebackup = false
 vim.o.swapfile = false
-
+-- cursorline
+vim.o.cursorlineopt = "both"

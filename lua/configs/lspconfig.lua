@@ -1,23 +1,20 @@
-local nvlsp = require "nvchad.configs.lspconfig"
-local lspconfig = require "lspconfig"
+local configs = require "nvchad.configs.lspconfig"
 
-nvlsp.defaults() -- loads nvchad's defaults
+local servers = {
+    clangd = {},
+    bashls = {},
+    yamlls = {},
+    cmake = {},
+    biome = {},
+    pylsp = {},
+    lua_ls = {},
+}
 
-local servers = { "clangd", "bashls", "yamlls", "cmake", "biome", "pylsp" }
+for name, opts in pairs(servers) do
+    opts.on_init = configs.on_init
+    opts.on_attach = configs.on_attach
+    opts.capabilities = configs.capabilities
 
--- lsps with default config
-for _, lsp in ipairs(servers) do
-  lspconfig[lsp].setup {
-    on_attach = nvlsp.on_attach,
-    on_init = nvlsp.on_init,
-    capabilities = nvlsp.capabilities,
-  }
+    require("lspconfig")[name].setup(opts)
 end
-
--- Without the loop, you would have to manually set up each LSP
---
--- lspconfig.html.setup {
---   on_attach = nvlsp.on_attach,
---   capabilities = nvlsp.capabilities,
--- }
 
