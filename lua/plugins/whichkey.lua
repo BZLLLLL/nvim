@@ -1,6 +1,9 @@
 local M = {
     "folke/which-key.nvim",
     lazy = false,
+    dependencies = {
+        "echasnovski/mini.icons",
+    },
     opts = {
         -- your configuration comes here
         -- or leave it empty to use the default settings

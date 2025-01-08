@@ -21,8 +21,8 @@ local M = {
             end
         end,
         keys = {
-            { "<leader>fp", mode = { "n", "x", "o" }, function() require'configs.telescope'.extensions.projects .projects {} end, desc = "telescope projects" },
-            { "<leader>fl", mode = { "n", "x", "o" }, function() require'configs.telescope'.extensions.lazy.lazy {} end, desc = "telescope lazy" },
+            { "<leader>fp", mode = { "n", "x", "o" }, function() require'telescope'.extensions.projects .projects {} end, desc = "telescope projects" },
+            { "<leader>fl", mode = { "n", "x", "o" }, function() require'telescope'.extensions.lazy.lazy {} end, desc = "telescope lazy" },
             { "<leader>fk", mode = { "n", "x", "o" }, function() require'telescope.builtin'.keymaps {} end, desc = "telescope keymaps" },
         },
     }

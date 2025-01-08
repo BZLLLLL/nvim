@@ -26,7 +26,7 @@ require("nvchad.configs.lspconfig").defaults()
 local lspconfig = require "lspconfig"
 
 -- EXAMPLE
-local servers = { "clangd", "bashls", "yamlls", "cmake", "biome", "pylsp", "lua_ls" }
+local servers = { "clangd", "bashls", "yamlls", "cmake", "pylsp" }
 local nvlsp = require "nvchad.configs.lspconfig"
 
 -- lsps with default config

@@ -2,7 +2,8 @@
     "completion.autoRequire": false,
     "diagnostics.disable": [
         "undefined-doc-name",
-        "undefined-global"
+        "undefined-global",
+        "different-requires"
     ],
     "diagnostics.globals": [
         "vim"
