@@ -20,7 +20,7 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
 
 -- Quit
-map("n", "q", function () require("nvchad.tabufline").close_buffer() end, { desc = "Quit" })
+map("n", "q", function () require("nvchad.tabufline").close_buffer() end, { desc = "buffer close" })
 -- map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
