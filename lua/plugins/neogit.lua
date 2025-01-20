@@ -13,8 +13,8 @@ local M = {
     },
     config = true,
     keys = {
-        { "<leader>ng", "<cmd>Neogit kind=floating<cr>", desc = "NeoGit" }
+        { "<leader>gn", "<cmd>Neogit kind=floating<cr>", desc = "NeoGit" }
     }
 }
 
-return {  }
+return { M }

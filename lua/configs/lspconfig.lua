@@ -10,6 +10,7 @@
 --     biome = {},
 --     pylsp = {},
 --     lua_ls = {},
+--     rust_analyzer = {},
 -- }
 
 -- for name, opts in pairs(servers) do
@@ -26,7 +27,7 @@ require("nvchad.configs.lspconfig").defaults()
 local lspconfig = require "lspconfig"
 
 -- EXAMPLE
-local servers = { "clangd", "bashls", "yamlls", "cmake", "pylsp" }
+local servers = { "clangd", "bashls", "yamlls", "cmake", "pylsp", "rust_analyzer" }
 local nvlsp = require "nvchad.configs.lspconfig"
 
 -- lsps with default config

@@ -7,8 +7,8 @@ local M = ---@type LazySpec
       -- NOTE: this requires a version of yazi that includes
       -- https://github.com/sxyazi/yazi/pull/1305 from 2024-07-18
       '<c-up>',
-      "<cmd>Yazi toggle<cr>",
-      desc = "Resume the last yazi session",
+      "<cmd>Yazi<cr>",
+      desc = "Open yazi at the current file",
     },
   },
   ---@type YaziConfig
