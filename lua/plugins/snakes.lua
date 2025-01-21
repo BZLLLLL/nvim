@@ -76,7 +76,36 @@ local M = {
         },
     },
     keys = {
-        { "<leader>lg", function() Snacks.lazygit() end, desc = "Snakes LazyGit" },
+        -- picker
+        { "<leader>,", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
+        { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
+        { "<leader>:", function() Snacks.picker.command_history() end, desc = "Snacks Command History" },
+        { "<leader><space>", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
+        -- find
+        -- { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
+        -- { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Snacks Find Config File" },
+        -- { "<leader>ff", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
+        -- { "<leader>fg", function() Snacks.picker.git_files() end, desc = "Snacks Find Git Files" },
+        -- { "<leader>fr", function() Snacks.picker.recent() end, desc = "Snacks Recent" },
+        -- git
+        { "<leader>gc", function() Snacks.picker.git_log() end, desc = "Snacks Git Log" },
+        { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Snacks Git Status" },
+        -- search
+        { "<leader>fk", function() Snacks.picker.keymaps() end, desc = "Snacks Keymaps" },
+        { "<leader>fp", function() Snacks.picker.projects() end, desc = "Snacks Projects" },
+        -- Grep
+        { "<leader>sb", function() Snacks.picker.lines() end, desc = "Snacks Buffer Lines" },
+        { "<leader>sB", function() Snacks.picker.grep_buffers() end, desc = "Snacks Grep Open Buffers" },
+        { "<leader>sg", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
+        { "<leader>sw", function() Snacks.picker.grep_word() end, desc = "Snacks Visual selection or word", mode = { "n", "x" } },
+        -- LSP
+        -- { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
+        -- { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
+        -- { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
+        -- { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
+        { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
+        -- other
+        { "<leader>lg", function() Snacks.lazygit() end, desc = "Snacks LazyGit" },
         { "<leader>snh", function() Snacks.notifier.show_history() end, desc = "Snacks Notifier History"},
         { "<leader>co", function() Snacks.bufdelete.other() end, desc = "Snacks Close Other Buffers"},
         { "<leader>gf", function() Snacks.lazygit.log_file() end, desc = "Snacks Lazygit Current File History" },
