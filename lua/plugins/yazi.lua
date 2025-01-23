@@ -6,7 +6,7 @@ local M = ---@type LazySpec
     {
       -- NOTE: this requires a version of yazi that includes
       -- https://github.com/sxyazi/yazi/pull/1305 from 2024-07-18
-      '<c-up>',
+      '<C-d>',
       "<cmd>Yazi<cr>",
       desc = "Open yazi at the current file",
     },
