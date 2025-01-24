@@ -76,6 +76,8 @@ local M = {
         },
     },
     keys = {
+        -- buffer
+        -- { "<leader>bd", function() Snacks.bufdelete.delete() end, desc = "Snacks delete buffer" },
         -- picker
         { "<leader>,", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
         { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
@@ -97,6 +99,7 @@ local M = {
         { "<leader>sb", function() Snacks.picker.lines() end, desc = "Snacks Buffer Lines" },
         { "<leader>sB", function() Snacks.picker.grep_buffers() end, desc = "Snacks Grep Open Buffers" },
         { "<leader>sg", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
+        { "<leader>sm", function() Snacks.picker.smart() end, desc = "Snacks smart" },
         { "<leader>sw", function() Snacks.picker.grep_word() end, desc = "Snacks Visual selection or word", mode = { "n", "x" } },
         -- LSP
         -- { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
