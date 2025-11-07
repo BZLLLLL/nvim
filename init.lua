@@ -35,6 +35,9 @@ local lazy_config = require "configs.lazy"
 -- load plugins
 ---@diagnostic disable-next-line: different-requires
 require("lazy").setup({
+    git = {
+        filter = false,  -- 禁用过滤，进行完整克隆
+    },
     {
         "NvChad/NvChad",
         lazy = false,
