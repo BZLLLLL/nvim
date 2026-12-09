@@ -17,3 +17,13 @@ vim.o.writebackup = false
 vim.o.swapfile = false
 -- cursorline
 vim.o.cursorlineopt = "both"
+
+-- 基础缩进设置
+vim.opt.expandtab = true      -- 将 Tab 转换为空格
+vim.opt.tabstop = 4           -- Tab 显示为 4 个空格
+vim.opt.shiftwidth = 4        -- 自动缩进 4 个空格
+vim.opt.softtabstop = 4       -- 编辑时 Tab 键插入 4 个空格
+
+-- 可选：智能缩进
+vim.opt.smartindent = true    -- 智能缩进
+vim.opt.autoindent = true     -- 自动缩进

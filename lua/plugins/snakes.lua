@@ -15,47 +15,15 @@ local M = {
                 { section = "header", padding = 1, indent = 8 },
                 { section = "keys", gap = 1, padding = 1 },
                 { section = "startup" },
-                {
-                    pane = 2,
-                    section = "terminal",
-                    enabled = function()
-                        return Snacks.git.get_root() == nil
-                    end,
-                    cmd = "pwd | cowsay",
-                    hl = "header",
-                    padding = 1,
-                    indent = 8,
-                    ttl = 5 * 60,
-                },
                 { pane = 2, icon = " ", title = "Recent Files", section = "recent_files", indent = 2, padding = 1 },
                 { pane = 2, icon = " ", title = "Projects", section = "projects", indent = 2, padding = 1 },
-                {
-                    pane = 2,
-                    icon = " ",
-                    title = "Git Status",
-                    section = "terminal",
-                    enabled = function()
-                        return Snacks.git.get_root() ~= nil
-                    end,
-                    cmd = "git status --short --branch --renames",
-                    height = 5,
-                    padding = 1,
-                    ttl = 5 * 60,
-                    indent = 3,
+                { pane = 2, icon = " ", title = "Git Status", section = "terminal",
+                    enabled = function() return Snacks.git.get_root() ~= nil end,
+                    cmd = "git status --short --branch --renames", height = 5, padding = 1, ttl = 5 * 60, indent = 3,
                 },
-                {
-                    pane = 2,
-                    icon = " ",
-                    title = "Git Diff",
-                    section = "terminal",
-                    enabled = function()
-                        return Snacks.git.get_root() ~= nil
-                    end,
-                    cmd = "git --no-pager diff --stat -B -M -C",
-                    height = 5,
-                    padding = 1,
-                    ttl = 5 * 60,
-                    indent = 3,
+                { pane = 2, icon = " ", title = "Git Diff", section = "terminal",
+                    enabled = function() return Snacks.git.get_root() ~= nil end,
+                    cmd = "git --no-pager diff --stat -B -M -C", height = 5, padding = 1, ttl = 5 * 60, indent = 3,
                 },
             },
         },
@@ -74,6 +42,8 @@ local M = {
         lazygit = {
             configure = true,
         },
+        picker = {},
+        explorer = {},
     },
     keys = {
         -- buffer
@@ -83,7 +53,7 @@ local M = {
         { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
         { "<leader>:", function() Snacks.picker.command_history() end, desc = "Snacks Command History" },
         { "<leader><space>", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
-        -- { "<A-e>", function () Snacks.picker.explorer() end, desc = "Snacks Explorer" },
+        { "<A-e>", function () Snacks.picker.explorer() end, desc = "Snacks Explorer" },
         -- find
         -- { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
         -- { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Snacks Find Config File" },

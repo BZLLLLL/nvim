@@ -35,9 +35,6 @@ local lazy_config = require "configs.lazy"
 -- load plugins
 ---@diagnostic disable-next-line: different-requires
 require("lazy").setup({
-    git = {
-        filter = false,  -- 禁用过滤，进行完整克隆
-    },
     {
         "NvChad/NvChad",
         lazy = false,
@@ -53,11 +50,8 @@ dofile(vim.g.base46_cache .. "defaults")
 dofile(vim.g.base46_cache .. "statusline")
 
 require "options"
-require "nvchad.autocmds"
+require "autocmds"
 
 vim.schedule(function()
     require "mappings"
 end)
-
-require "configs.autocmds"
-

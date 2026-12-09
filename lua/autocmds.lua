@@ -1,3 +1,5 @@
+require "nvchad.autocmds"
+
 -- 关闭最后一个 buffer 时退出 Neovim
 vim.api.nvim_create_autocmd("BufDelete", {
     nested = true,

@@ -3,9 +3,12 @@ require "nvchad.mappings"
 -- add yours here
 
 local map = vim.keymap.set
+local del = vim.keymap.del
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
-map("i", "jk", "<ESC>")
+
+del({ "n", "t" }, "<A-h>")
+del({ "n" }, "<C-n>")
 
 -- Move in different window using the <ctrl> hjkl keys
 map("n", "<A-Left>", "<C-w>h", { desc = "Go to Left Window", remap = true })
@@ -17,7 +20,7 @@ map("n", "<A-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
 -- Open Exporer
-map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
+-- map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
 
 -- Quit
 map("n", "q", function () require("nvchad.tabufline").close_buffer() end, { desc = "buffer close" })
@@ -41,21 +44,19 @@ map("n", "<leader>la", "<cmd>Lazy<cr>", { desc = "Lazy plugins" })
 map("n", "<leader>cd", "<cmd>cd %:p:h<cr>:pwd<cr>", { desc = "Change Directory" })
 
 -- Move current line down
-map("n", "<A-j>", ":m .+1<CR>==")
+-- map("n", "<A-j>", ":m .+1<CR>==")
 
 -- Move current line up
-map("n", "<A-k>", ":m .-2<CR>==")
+-- map("n", "<A-k>", ":m .-2<CR>==")
 
 -- Move in different Tab
-map({ "i", "x", "n", "s", "t" }, "<S-Up>", "<cmd>tabnew<cr><cmd>lua Snacks.dashboard()<cr>", { desc = "Create New Tab" })
-map({ "i", "x", "n", "s", "t" }, "<S-Left>", "<cmd>tabnext<cr>", { desc = "Go To Previous Tab" })
-map({ "i", "x", "n", "s", "t" }, "<S-Right>", "<cmd>tabnext<cr>", { desc = "Go To Next Tab" })
-map({ "i", "x", "n", "s", "t" }, "<S-Down>", "<cmd>tabclose<cr>", { desc = "Close Tab" })
+-- map({ "i", "x", "n", "s", "t" }, "<S-Up>", "<cmd>tabnew<cr>", { desc = "Create New Tab" })
+-- map({ "i", "x", "n", "s", "t" }, "<S-Left>", "<cmd>tabprevious<cr>", { desc = "Go To Previous Tab" })
+-- map({ "i", "x", "n", "s", "t" }, "<S-Right>", "<cmd>tabnext<cr>", { desc = "Go To Next Tab" })
+-- map({ "i", "x", "n", "s", "t" }, "<S-Down>", "<cmd>tabclose<cr>", { desc = "Close Tab" })
 
 -- Keyboard users
-map("n", "<C-t>", function()
-    require("menu").open("default")
-end, {})
+map("n", "<C-t>", function() require("menu").open("default") end, {})
 
 -- mouse users + nvimtree users!
 map("n", "<RightMouse>", function()

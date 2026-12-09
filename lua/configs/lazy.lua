@@ -1,6 +1,9 @@
 return {
     defaults = { lazy = true },
     install = { colorscheme = { "nvchad" } },
+    git = {
+        filter = false,
+    },
 
     ui = {
         icons = {

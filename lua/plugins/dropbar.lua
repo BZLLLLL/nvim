@@ -1,5 +1,5 @@
 -- https://github.com/Bekaboo/dropbar.nvim
--- https://github.com/nvim-telescope/telescope-fzf-native
+-- https://github.com/nvim-telescope/telescope-fzf-native.nvim
 local M = {
     'Bekaboo/dropbar.nvim',
     event = "BufRead",

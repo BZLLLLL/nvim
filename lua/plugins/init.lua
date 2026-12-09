@@ -26,7 +26,7 @@ return {
     },
     {
         "nvim-treesitter/nvim-treesitter",
-        dir = "~/.local/share/nvim/lazy/nvim-treesitter",
+        dir = vim.fn.stdpath('data') .. '/lazy/nvim-treesitter',
         opts = {
             ensure_installed = {
                 "vim", "lua", "vimdoc",
