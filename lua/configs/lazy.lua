@@ -3,6 +3,7 @@ return {
     install = { colorscheme = { "nvchad" } },
     git = {
         filter = false,
+        timeout = 900,
     },
 
     ui = {

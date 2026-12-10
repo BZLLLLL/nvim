@@ -1,4 +1,10 @@
 -- https://github.com/folke/snacks.nvim
+local function format_lsp_symbol(item, picker)
+    local ret = require("snacks.picker.format").lsp_symbol(item, picker)
+    ret[#ret + 1] = { ("  L%d"):format(item.pos[1]), "Comment" }
+    return ret
+end
+
 local M = {
     "folke/snacks.nvim",
     priority = 1000,
@@ -56,10 +62,10 @@ local M = {
         { "<A-e>", function () Snacks.picker.explorer() end, desc = "Snacks Explorer" },
         -- find
         -- { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
-        -- { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Snacks Find Config File" },
+        { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Snacks Find Config File" },
         -- { "<leader>ff", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
-        -- { "<leader>fg", function() Snacks.picker.git_files() end, desc = "Snacks Find Git Files" },
-        -- { "<leader>fr", function() Snacks.picker.recent() end, desc = "Snacks Recent" },
+        { "<leader>fg", function() Snacks.picker.git_files() end, desc = "Snacks Find Git Files" },
+        { "<leader>fr", function() Snacks.picker.recent() end, desc = "Snacks Recent" },
         -- git
         { "<leader>gc", function() Snacks.picker.git_log() end, desc = "Snacks Git Log" },
         { "<leader>gs", function() Snacks.picker.git_status() end, desc = "Snacks Git Status" },
@@ -73,10 +79,10 @@ local M = {
         { "<leader>sm", function() Snacks.picker.smart() end, desc = "Snacks smart" },
         { "<leader>sw", function() Snacks.picker.grep_word() end, desc = "Snacks Visual selection or word", mode = { "n", "x" } },
         -- LSP
-        -- { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
-        -- { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
-        -- { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
-        -- { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
+        { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
+        { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
+        { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
+        { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
         { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
         -- other
         { "<leader>lg", function() Snacks.lazygit() end, desc = "Snacks LazyGit" },
@@ -89,38 +95,15 @@ local M = {
         { "<leader>cr", function() Snacks.rename.rename_file() end, desc = "Snacks Rename File" },
         { "]]",         function() Snacks.words.jump(vim.v.count1) end, desc = "Snacks Next Reference", mode = { "n", "t" } },
         { "[[",         function() Snacks.words.jump(-vim.v.count1) end, desc = "Snacks Prev Reference", mode = { "n", "t" } },
-        {
-            "<leader>N",
-            desc = "Neovim News",
-            function()
-                Snacks.win({
-                    file = vim.api.nvim_get_runtime_file("doc/news.txt", false)[1],
-                    width = 0.6,
-                    height = 0.6,
-                    wo = {
-                        spell = false,
-                        wrap = false,
-                        signcolumn = "yes",
-                        statuscolumn = " ",
-                        conceallevel = 3,
-                    },
-                })
-            end,
-        }
     },
     init = function()
         vim.api.nvim_create_autocmd("User", {
             pattern = "VeryLazy",
             callback = function()
                 -- Setup some globals for debugging (lazy-loaded)
-                _G.dd = function(...)
-                    Snacks.debug.inspect(...)
-                end
-                _G.bt = function()
-                    Snacks.debug.backtrace()
-                end
+                _G.dd = function(...) Snacks.debug.inspect(...) end
+                _G.bt = function() Snacks.debug.backtrace() end
                 vim.print = _G.dd -- Override print to use snacks for `:=` command
-
                 -- Create some toggle mappings
                 Snacks.toggle.option("spell", { name = "Spelling" }):map("<leader>us")
                 Snacks.toggle.option("wrap", { name = "Wrap" }):map("<leader>uw")

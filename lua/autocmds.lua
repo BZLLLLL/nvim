@@ -1,19 +1,24 @@
 require "nvchad.autocmds"
 
--- 关闭最后一个 buffer 时退出 Neovim
+-- 关闭最后一个有效 buffer 后退出 Neovim
 vim.api.nvim_create_autocmd("BufDelete", {
     nested = true,
     callback = function()
-        local bufs = vim.fn.getbufinfo({ buflisted = 1 })
-        -- vim.print(bufs)
+        -- BufDelete 触发时，被删除的 buffer 还在列表中
+        -- 等删除完成后再检查
+        vim.schedule(function()
+            local bufs = vim.fn.getbufinfo({ buflisted = 1 })
 
-        -- 如果没有其他缓冲区，退出 Neovim
-        for _, buf in ipairs(bufs) do
-            if buf.name == "" then
+            local only_empty = #bufs == 1
+                and bufs[1].name == ""
+                and bufs[1].changed == 0
+                and bufs[1].linecount == 1
+
+            if #bufs == 0 or only_empty then
                 vim.cmd("qa!")
             end
-        end
-    end
+        end)
+    end,
 })
 
 -- 重新打开文件时，光标定位到上次关闭时的位置
