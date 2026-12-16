@@ -1,6 +1,5 @@
 local M = {
     "nvzone/showkeys",
-    lazy = false,
     cmd = "ShowkeysToggle",
     opts = {
         position = "top-right",

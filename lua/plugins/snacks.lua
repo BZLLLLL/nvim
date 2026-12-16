@@ -47,6 +47,16 @@ local M = {
         words = { enabled = true },
         lazygit = {
             configure = true,
+            config = {
+                os = {
+                    editPreset = "nvim-remote",
+                    editInTerminal = false,
+                },
+                gui = {
+                    -- set to an empty string "" to disable icons
+                    nerdFontsVersion = "3",
+                },
+            },
         },
         picker = {},
         explorer = {},
@@ -55,10 +65,10 @@ local M = {
         -- buffer
         -- { "<leader>bd", function() Snacks.bufdelete.delete() end, desc = "Snacks delete buffer" },
         -- picker
-        { "<leader>,", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
-        { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
+        -- { "<leader>,", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
+        -- { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
         { "<leader>:", function() Snacks.picker.command_history() end, desc = "Snacks Command History" },
-        { "<leader><space>", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
+        -- { "<leader><space>", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
         { "<A-e>", function () Snacks.picker.explorer() end, desc = "Snacks Explorer" },
         -- find
         -- { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },

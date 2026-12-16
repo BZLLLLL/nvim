@@ -1,5 +1,3 @@
-local cmp = require "cmp"
-
 local M = {
     "hrsh7th/nvim-cmp",
     dependencies = {
@@ -7,6 +5,7 @@ local M = {
             "hrsh7th/cmp-cmdline",
             event = "CmdlineEnter",
             config = function()
+                local cmp = require "cmp"
                 cmp.setup.cmdline({"/", "?"} , {
                     completion = { completeopt = 'menu,menuone,noselect' },
                     mapping = cmp.mapping.preset.cmdline(),

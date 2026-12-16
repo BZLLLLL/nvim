@@ -2,6 +2,10 @@ local M = {
   "folke/sidekick.nvim",
   opts = {
     cli = {
+      mux = {
+        backend = "zellij",
+        enabled = true,
+      },
       tools = {
         codex = {
           cmd = { "codex", "--no-daemon" },

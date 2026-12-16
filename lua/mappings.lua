@@ -10,6 +10,24 @@ map("n", ";", ":", { desc = "CMD enter command mode" })
 del({ "n", "t" }, "<A-h>")
 del({ "n" }, "<C-n>")
 
+-- 重映射 telescope 的快捷键
+del({ "n" }, "<leader>ff")
+del({ "n" }, "<leader>fb")
+del({ "n" }, "<leader>fo")
+del({ "n" }, "<leader>fh")
+del({ "n" }, "<leader>fw")
+del({ "n" }, "<leader>fa")
+del({ "n" }, "<leader>fz")
+del({ "n" }, "<leader>ma")
+del({ "n" }, "<leader>gt")
+del({ "n" }, "<leader>pt")
+del({ "n" }, "<leader>cm")
+map("n", "<leader>ff", function() Snacks.picker.files() end, { desc = "Snacks Find Files" })
+map("n", "<leader>fb", function() Snacks.picker.buffers() end, { desc = "Snacks Buffers" })
+map("n", "<leader>fh", function() Snacks.picker.help() end, { desc = "Snacks Help" })
+map("n", "<leader>fd", function() Snacks.picker.git_diff() end, { desc = "Snacks Git Diff" })
+map("n", "<leader>ma", function() Snacks.picker.marks() end, { desc = "Snacks Marks" })
+
 -- Move in different window using the <ctrl> hjkl keys
 map("n", "<A-Left>", "<C-w>h", { desc = "Go to Left Window", remap = true })
 map("n", "<A-Down>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
@@ -23,7 +41,7 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 -- map("n", "<A-e>", "<cmd>NvimTreeToggle<cr>", { desc = "Open File Explorer" })
 
 -- Quit
-map("n", "q", function () require("nvchad.tabufline").close_buffer() end, { desc = "buffer close" })
+map("n", "q", function() require("nvchad.tabufline").close_buffer() end, { desc = "buffer close" })
 -- map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 
@@ -32,7 +50,7 @@ map('v', '<C-c>', 'y')
 map('n', '<C-c>', 'yy')
 
 -- 按 d 键只删除选中的文本而不将其放入剪贴板
-map({'n', 'v'}, 'd', '"_d')
+map({ 'n', 'v' }, 'd', '"_d')
 
 -- 在插入模式下，使用 Ctrl+c 退出插入模式并复制当前行到系统剪贴板
 map('i', '<C-c>', '<Esc>yya')
@@ -74,4 +92,3 @@ end, {})
 
 -- Close All Buffers
 -- map("n", "<leader>ca", function () require("nvchad.tabufline").closeAllBufs() end, { desc = "Nvchad Close All Buffers"})
-

@@ -41,7 +41,6 @@ require("lazy").setup({
         branch = "v2.5",
         import = "nvchad.plugins",
     },
-    {"nvim-treesitter/nvim-treesitter", build = ":TSUpdate"},
     { import = "plugins" },
 }, lazy_config)
 
