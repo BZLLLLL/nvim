@@ -27,3 +27,13 @@ vim.opt.softtabstop = 4       -- 编辑时 Tab 键插入 4 个空格
 -- 可选：智能缩进
 vim.opt.smartindent = true    -- 智能缩进
 vim.opt.autoindent = true     -- 自动缩进
+
+-- 开启 list 模式（显示不可见字符）
+vim.opt.list = true
+-- 自定义 listchars：trail 表示行尾空格，显示为 "·"
+vim.opt.listchars = {
+    tab = "» ",   -- Tab 显示为 "» " (可选)
+    trail = "·",  -- 行尾空格显示为 "·" (核心)
+    nbsp = "␣",   -- 不间断空格显示为 "␣" (可选)
+}
+

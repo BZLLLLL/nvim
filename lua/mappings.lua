@@ -7,10 +7,17 @@ local del = vim.keymap.del
 
 map("n", ";", ":", { desc = "CMD enter command mode" })
 
+-- 删除 nvchad 中 terminal 的快捷键
+del("n", "<leader>h")
+del("n", "<leader>v")
+del({ "n", "t" }, "<A-v>")
 del({ "n", "t" }, "<A-h>")
-del({ "n" }, "<C-n>")
 
--- 重映射 telescope 的快捷键
+-- 删除 nvchad 中 nvimtree 的快捷键
+del({ "n" }, "<C-n>")
+del({ "n" }, "<leader>e")
+
+-- 重映射 nvchad 中 telescope 的快捷键到 Snacks.picker
 del({ "n" }, "<leader>ff")
 del({ "n" }, "<leader>fb")
 del({ "n" }, "<leader>fo")
@@ -29,10 +36,10 @@ map("n", "<leader>fd", function() Snacks.picker.git_diff() end, { desc = "Snacks
 map("n", "<leader>ma", function() Snacks.picker.marks() end, { desc = "Snacks Marks" })
 
 -- Move in different window using the <ctrl> hjkl keys
-map("n", "<A-Left>", "<C-w>h", { desc = "Go to Left Window", remap = true })
-map("n", "<A-Down>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
-map("n", "<A-Up>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
-map("n", "<A-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
+-- map("n", "<A-Left>", "<C-w>h", { desc = "Go to Left Window", remap = true })
+-- map("n", "<A-Down>", "<C-w>j", { desc = "Go to Lower Window", remap = true })
+-- map("n", "<A-Up>", "<C-w>k", { desc = "Go to Upper Window", remap = true })
+-- map("n", "<A-Right>", "<C-w>l", { desc = "Go to Right Window", remap = true })
 
 -- Save
 map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })

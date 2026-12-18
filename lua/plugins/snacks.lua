@@ -1,10 +1,4 @@
 -- https://github.com/folke/snacks.nvim
-local function format_lsp_symbol(item, picker)
-    local ret = require("snacks.picker.format").lsp_symbol(item, picker)
-    ret[#ret + 1] = { ("  L%d"):format(item.pos[1]), "Comment" }
-    return ret
-end
-
 local M = {
     "folke/snacks.nvim",
     priority = 1000,
@@ -49,7 +43,8 @@ local M = {
             configure = true,
             config = {
                 os = {
-                    editPreset = "nvim-remote",
+                    edit = 'if set -q NVIM; and test -n "$NVIM"; nvim --server "$NVIM" --remote-send "q"; and nvim --server "$NVIM" --remote {{filename}}; else; nvim -- {{filename}}; end',
+                    editAtLine = 'if set -q NVIM; and test -n "$NVIM"; nvim --server "$NVIM" --remote-send "q"; and nvim --server "$NVIM" --remote {{filename}}; and nvim --server "$NVIM" --remote-send ":{{line}}<CR>"; else; nvim +{{line}} -- {{filename}}; end',
                     editInTerminal = false,
                 },
                 gui = {
@@ -92,7 +87,7 @@ local M = {
         { "gd", function() Snacks.picker.lsp_definitions() end, desc = "Goto Definition" },
         { "gr", function() Snacks.picker.lsp_references() end, nowait = true, desc = "References" },
         { "gI", function() Snacks.picker.lsp_implementations() end, desc = "Goto Implementation" },
-        { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto T[y]pe Definition" },
+        { "gy", function() Snacks.picker.lsp_type_definitions() end, desc = "Goto Type Definition" },
         { "<leader>ss", function() Snacks.picker.lsp_symbols() end, desc = "LSP Symbols" },
         -- other
         { "<leader>lg", function() Snacks.lazygit() end, desc = "Snacks LazyGit" },

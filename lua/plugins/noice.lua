@@ -28,7 +28,7 @@ local M = {
                     enabled = true,
                 },
                 signature = {
-                    enabled = true,
+                    enabled = false, -- 关闭 LSP 函数签名提示弹窗
                 },
             },
             -- you can enable a preset for easier configuration

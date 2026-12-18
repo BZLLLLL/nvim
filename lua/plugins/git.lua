@@ -11,10 +11,14 @@ local M = {
 }
 
 -- https://github.com/sindrets/diffview.nvim
+-- https://github.com/dlyongemallo/diffview-plus.nvim
 local N = {
-    "sindrets/diffview.nvim",
-    event = "BufRead",
+    "dlyongemallo/diffview-plus.nvim",
+    lazy = false,
+    keys = {
+        { '<leader>dv', "<cmd>DiffviewToggle<cr>", desc = "Open yazi at the current file" },
+    },
 }
 
-
 return { M, N }
+
