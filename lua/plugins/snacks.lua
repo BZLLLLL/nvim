@@ -1,4 +1,172 @@
 -- https://github.com/folke/snacks.nvim
+
+-- 用 Snacks.animate 让 explorer 侧边栏展开/收起，主窗口随之平移
+local function animate_explorer(picker)
+    local names = { "input", "list", "preview" }
+    local wins = {}
+    for _, name in ipairs(names) do
+        local w = picker.layout.wins[name]
+        if w and w.win and vim.api.nvim_win_is_valid(w.win) then
+            wins[#wins + 1] = { name = name, win = w.win }
+        end
+    end
+    -- 同步三处 hide 标记（w.opts / layout.win_opts / picker.opts.win）并应用到窗口
+    local function set_hidden(hidden)
+        for _, name in ipairs(names) do
+            local w = picker.layout.wins and picker.layout.wins[name]
+            if w then
+                w.opts.hide = hidden
+            end
+            if picker.layout.win_opts and picker.layout.win_opts[name] then
+                picker.layout.win_opts[name].hide = hidden
+            end
+            if picker.opts.win and picker.opts.win[name] then
+                picker.opts.win[name].hide = hidden
+            end
+            if w and w.win and vim.api.nvim_win_is_valid(w.win) then
+                vim.api.nvim_win_set_config(w.win, { hide = hidden })
+            end
+        end
+    end
+
+    if #wins == 0 then
+        -- 布局尚未初始化时也要撤销 hide，否则后续显示会一直隐藏
+        set_hidden(false)
+        return
+    end
+
+    local root_win = picker.layout.root and picker.layout.root.win
+
+    -- 目标宽度优先取解析后的布局配置，避免依赖映射里挂的私有字段
+    local target
+    local layout = picker.resolved_layout and picker.resolved_layout.layout
+    local width = layout and layout.width
+    if type(width) == "function" then
+        local ok, v = pcall(width, picker.layout and picker.layout.root)
+        width = ok and v or nil
+    end
+    if type(width) == "number" and width > 1 then
+        target = width
+    elseif root_win and vim.api.nvim_win_is_valid(root_win) then
+        local cur = vim.api.nvim_win_get_width(root_win)
+        if cur > 1 then
+            target = cur
+        end
+    end
+
+    local function restore_width()
+        local r = picker.layout and picker.layout.root
+        if r and target then
+            r.opts.width = target
+        end
+    end
+
+    -- 动画被禁用时也要把面板显示出来，否则会一直停在 hide = true
+    if not Snacks.animate.enabled() then
+        set_hidden(false)
+        restore_width()
+        return
+    end
+
+    set_hidden(true)
+
+    local expanded = false
+    local function finish_expand(restore)
+        if expanded then
+            return
+        end
+        expanded = true
+        set_hidden(false)
+        if restore ~= false then
+            restore_width()
+        end
+    end
+
+    -- 先把侧边栏宽度从 1 列展开到目标宽度，中间主窗口随之右移；展开完成后再显示文件树
+    if root_win and vim.api.nvim_win_is_valid(root_win) and target and target > 1 then
+        vim.api.nvim_win_set_width(root_win, 1)
+        Snacks.animate(1, target, function(v, ctx)
+            if vim.api.nvim_win_is_valid(root_win) then
+                vim.api.nvim_win_set_width(root_win, math.floor(v + 0.5))
+            end
+            if ctx.done then
+                finish_expand()
+            end
+        end, { id = "explorer-width", duration = { total = 100 }, easing = "outCubic", int = true })
+    else
+        finish_expand()
+    end
+
+    -- 关闭时先播放收起动画，再执行真正的关闭
+    local orig_close = picker.close
+    local closing = false
+    picker.close = function(self, ...)
+        if closing then
+            return
+        end
+        if self.closed or not Snacks.animate.enabled() then
+            return orig_close(self, ...)
+        end
+        local close_root = self.layout and self.layout.root and self.layout.root.win
+        local close_wins = {}
+        for _, name in ipairs(names) do
+            local w = self.layout.wins[name]
+            if w and w.win and vim.api.nvim_win_is_valid(w.win) then
+                close_wins[#close_wins + 1] = w.win
+            end
+        end
+        if not close_root or not vim.api.nvim_win_is_valid(close_root) or #close_wins == 0 then
+            return orig_close(self, ...)
+        end
+        closing = true
+        local args = { ... }
+        -- 展开动画可能还没结束（同 id 会被下面的收起动画抢占），先补一次收尾
+        -- 关闭路径不需要恢复 opts.width，窗口马上销毁
+        finish_expand(false)
+        local pending = 1
+        local finished = false
+        local function finish()
+            if finished then
+                return
+            end
+            finished = true
+            closing = false
+            orig_close(self, (table.unpack or unpack)(args))
+        end
+        local function done()
+            pending = pending - 1
+            if pending == 0 then
+                finish()
+            end
+        end
+        -- 兜底：动画回调异常或未触发时也要保证能关掉，避免 closing 卡死
+        vim.defer_fn(finish, 500)
+        local width = vim.api.nvim_win_get_width(close_root)
+        if width > 1 then
+            pending = pending + 1
+            Snacks.animate(width, 1, function(v, ctx)
+                if vim.api.nvim_win_is_valid(close_root) then
+                    vim.api.nvim_win_set_width(close_root, math.floor(v + 0.5))
+                end
+                if ctx.done then
+                    done()
+                end
+            end, { id = "explorer-width", duration = { total = 100 }, easing = "outCubic", int = true })
+        end
+        Snacks.animate(0, 100, function(v, ctx)
+            local blend = math.floor(v + 0.5)
+            for _, win in ipairs(close_wins) do
+                if vim.api.nvim_win_is_valid(win) then
+                    vim.wo[win].winblend = blend
+                end
+            end
+            if ctx.done then
+                done()
+            end
+        end, { id = "explorer-fade", duration = { total = 100 }, easing = "linear", int = true })
+    end
+end
+
 local M = {
     "folke/snacks.nvim",
     priority = 1000,
@@ -64,7 +232,24 @@ local M = {
         -- { "<leader>\\", function() Snacks.picker.grep() end, desc = "Snacks Grep" },
         { "<leader>:", function() Snacks.picker.command_history() end, desc = "Snacks Command History" },
         -- { "<leader><space>", function() Snacks.picker.files() end, desc = "Snacks Find Files" },
-        { "<A-e>", function () Snacks.picker.explorer() end, desc = "Snacks Explorer" },
+        { "<A-e>", function ()
+            local picker = Snacks.picker.explorer({
+                on_show = animate_explorer,
+                win = {
+                    input = { hide = true },
+                    list = { hide = true },
+                    preview = { hide = true },
+                },
+            })
+            -- 创建分屏前先把宽度设为 1，避免首帧闪出完整宽度的空侧栏
+            -- 若 on_show 已同步执行（picker.shown 为 true），动画已自行处理宽度，不再覆盖
+            if picker and not picker.shown and picker.layout and picker.layout.root and Snacks.animate.enabled() then
+                local width = picker.layout.root.opts.width
+                if type(width) == "number" and width > 1 then
+                    picker.layout.root.opts.width = 1
+                end
+            end
+        end, desc = "Snacks Explorer" },
         -- find
         -- { "<leader>fb", function() Snacks.picker.buffers() end, desc = "Snacks Buffers" },
         { "<leader>fc", function() Snacks.picker.files({ cwd = vim.fn.stdpath("config") }) end, desc = "Snacks Find Config File" },

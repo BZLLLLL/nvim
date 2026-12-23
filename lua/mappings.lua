@@ -49,6 +49,8 @@ map({ "i", "x", "n", "s" }, "<C-s>", "<cmd>w<cr><esc>", { desc = "Save File" })
 
 -- Quit
 map("n", "q", function() require("nvchad.tabufline").close_buffer() end, { desc = "buffer close" })
+-- Close Window
+map("n", "<leader>q", "<cmd>close<cr>", { desc = "Close Window" })
 -- map("n", "q", "<cmd>q<cr>", { desc = "Quit" })
 map("n", "Q", "<cmd>qa!<cr>", { desc = "Quit(Force)" })
 

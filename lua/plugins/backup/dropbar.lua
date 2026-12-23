@@ -4,4 +4,4 @@ local M = {
     event = "BufRead",
 }
 
-return { M }
+return {  }

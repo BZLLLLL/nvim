@@ -37,3 +37,5 @@ vim.opt.listchars = {
     nbsp = "␣",   -- 不间断空格显示为 "␣" (可选)
 }
 
+vim.api.nvim_set_hl(0, "Visual", { bg = "#3b4252", fg = "NONE" })
+
